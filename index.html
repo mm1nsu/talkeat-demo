@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>톡잇 쿠폰 사용 시연 (출시 전 화면)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--bg:#f1f1f3;--card:#f8f8f9;--ink:#121214;--g1:#626268;--line:#e2e2e6;--acc:#E8673C}
+html,body{height:100%;background:#d9d9de}
+body{font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--ink);letter-spacing:-.02em;display:flex;justify-content:center}
+.ph{width:100%;max-width:430px;min-height:100%;background:var(--bg);display:flex;flex-direction:column;position:relative}
+.demo{background:var(--ink);color:#fff;font-size:12px;text-align:center;padding:6px 10px}
+.demo b{color:#F5A07C}
+.scr{display:none;flex:1;flex-direction:column;padding:22px 20px 20px}
+.scr.on{display:flex}
+.who{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--g1);margin-bottom:10px}
+.who i{font-style:normal;background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px 10px}
+.who.owner i{background:var(--ink);color:#fff;border-color:var(--ink)}
+h1{font-size:25px;font-weight:800;line-height:1.3}
+.store{display:flex;align-items:center;gap:12px;margin:18px 0 14px}
+.store .ph2{width:52px;height:52px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-size:11px;color:var(--g1)}
+.store b{font-size:20px;display:block}.store span{font-size:14px;color:var(--g1)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 18px;text-align:center}
+.tag{display:inline-block;background:var(--bg);border-radius:99px;font-size:12.5px;padding:3px 10px;color:var(--g1)}
+.amt{font-size:46px;font-weight:800;letter-spacing:-.04em;margin:10px 0 2px}
+.amt em{font-style:normal;color:var(--acc)}
+.sub{font-size:15px;color:var(--g1)}
+.note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13.5px;color:var(--g1);line-height:1.6;margin-top:12px}
+.rows{margin-top:16px}
+.rows h3{font-size:16px;margin-bottom:8px}
+.rows div{display:flex;font-size:14px;padding:5px 0}.rows div span{width:86px;color:var(--g1);flex:none}
+.sp{flex:1;min-height:16px}
+.btn{width:100%;border:0;border-radius:14px;background:var(--ink);color:#fff;font:inherit;font-size:17px;font-weight:700;padding:17px;cursor:pointer}
+.btn.lite{background:#fff;color:var(--ink);border:1px solid var(--line);margin-top:8px;font-size:15px;padding:13px}
+.hand{font-size:13.5px;text-align:center;color:var(--g1);margin-bottom:10px}
+.hand b{color:var(--ink)}
+/* PIN */
+.dots{display:flex;justify-content:center;gap:14px;margin:28px 0 8px}
+.dots i{width:20px;height:20px;border-radius:50%;border:2px solid var(--ink);display:block}
+.dots i.f{background:var(--ink)}
+.err{height:20px;text-align:center;font-size:13.5px;color:#d70015}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.pad button{border:0;background:#fff;border-radius:14px;font:inherit;font-size:26px;font-weight:700;padding:16px 0;color:var(--ink);cursor:pointer}
+.pad button:active{background:#e4e4e8}
+.pad .x{font-size:16px;color:var(--g1);background:transparent}
+/* done */
+.ok{width:76px;height:76px;border-radius:50%;background:var(--ink);display:grid;place-items:center;margin:26px auto 14px}
+.ok svg{width:40px;height:40px;color:#fff}
+.done{text-align:center}
+.done .amt{font-size:40px}
+.clock{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:15px;font-weight:700;margin-top:12px;font-variant-numeric:tabular-nums}
+.clock i{width:9px;height:9px;border-radius:50%;background:#30d158;display:block;animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.25}}
+.brand{font-weight:800;color:var(--acc)}
+</style></head>
+<body><div class="ph">
+<div class="demo">출시 전 화면 예시 · 시연용 · <b>PIN은 아무 숫자 4자리</b></div>
+
+<!-- 1. 학생 폰: 쿠폰 화면 -->
+<section class="scr on" id="s1">
+ <div class="who"><i>학생 폰</i>계산할 때 이 화면을 보여 줘요</div>
+ <h1>매장에서 쿠폰 사용</h1>
+ <div class="store"><div class="ph2">가게<br>사진</div><div><b>사장님 가게</b><span>톡잇으로 정한 모임 · 6명</span></div></div>
+ <div class="card">
+  <span class="tag"><span class="brand">톡잇</span> 출시 이벤트 쿠폰</span>
+  <div class="amt"><em>4,000</em>원 할인</div>
+  <div class="sub">금액은 2 · 4 · 6천 원 중 뽑기</div>
+ </div>
+ <div class="note">사장님이 이 화면에 가게 PIN을 누르면 사용 완료돼요.<br>할인 금액은 톡잇이 미리 결제한 돈에서 빠져요.</div>
+ <div class="rows"><h3>이용 조건</h3>
+  <div><span>쿠폰 수</span>한 팀에 1장</div>
+  <div><span>사용 안 됨</span>술만 따로 계산할 때</div>
+  <div><span>기간</span>출시일부터 7일 · 하루 4장</div>
+ </div>
+ <div class="sp"></div>
+ <p class="hand">👉 여기서부터 <b>사장님</b>이 눌러요</p>
+ <button class="btn" onclick="go(2)">사장님 PIN 입력</button>
+</section>
+
+<!-- 2. 사장님이 PIN 입력 -->
+<section class="scr" id="s2">
+ <div class="who owner"><i>사장님 · 직원</i>손님 폰에 직접 눌러요</div>
+ <h1>가게 PIN 4자리를<br>눌러 주세요</h1>
+ <p class="sub" style="margin-top:6px">사장님 가게 · 4,000원 할인 쿠폰</p>
+ <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+ <div class="err" id="err"></div>
+ <div class="sp"></div>
+ <div class="pad" id="pad"></div>
+ <button class="btn lite" onclick="go(1)">취소</button>
+</section>
+
+<!-- 3. 완료 -->
+<section class="scr" id="s3">
+ <div class="who owner"><i>사장님 · 직원</i>이 금액만큼 깎아 주세요</div>
+ <div class="done">
+  <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <h1>쿠폰 사용 완료</h1>
+  <div class="amt"><em>4,000</em>원<br>할인해 주세요</div>
+ </div>
+ <div class="note">할인 금액은 톡잇이 미리 결제한 10만 원에서 빠져요.<br>사장님이 따로 내시는 돈은 없어요.</div>
+ <div class="sp"></div>
+ <button class="btn" onclick="reset()">처음으로</button>
+</section>
+</div>
+<script>
+let pin='';
+function go(n){document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));document.getElementById('s'+n).classList.add('on');window.scrollTo(0,0);if(n===2){pin='';draw();}}
+function reset(){go(1)}
+function draw(){document.querySelectorAll('#dots i').forEach((d,i)=>d.classList.toggle('f',i<pin.length));document.getElementById('err').textContent='';}
+function key(k){if(k==='del'){pin=pin.slice(0,-1);draw();return}if(pin.length>=4)return;pin+=k;draw();if(pin.length===4)setTimeout(()=>go(3),250)}
+const pad=document.getElementById('pad');
+['1','2','3','4','5','6','7','8','9','','0','del'].forEach(k=>{const b=document.createElement('button');if(k===''){b.className='x';b.disabled=true}else if(k==='del'){b.className='x';b.textContent='지우기'}else b.textContent=k;b.onclick=()=>k&&key(k);pad.appendChild(b)});
+</script>
+</body></html>
