@@ -51,6 +51,13 @@ h1{font-size:25px;font-weight:800;line-height:1.3}
 .clock i{width:9px;height:9px;border-radius:50%;background:#30d158;display:block;animation:bl 1s infinite}
 @keyframes bl{50%{opacity:.25}}
 .brand{font-weight:800;color:var(--acc)}
+.scratch{position:relative;margin-top:26px;height:210px;border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.scratch canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;transition:opacity .5s;cursor:pointer}
+.prize{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.prize small{font-size:14px;font-weight:700;color:var(--g1)}.prize b{font-size:52px;font-weight:800;letter-spacing:-.04em;line-height:1.1}.prize b em{font-style:normal;color:var(--acc)}.prize span{font-size:18px;font-weight:700}
+.scratch.open .prize{animation:pop .6s ease}
+@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.scratch.open .prize{animation:none}.scratch canvas{transition:none}}
 </style></head>
 <body><div class="ph">
 <div class="demo">출시 전 화면 예시 · 시연용 · <b>PIN은 아무 숫자 4자리</b></div>
@@ -62,10 +69,10 @@ h1{font-size:25px;font-weight:800;line-height:1.3}
  <div class="store"><div class="ph2">가게<br>사진</div><div><b>사장님 가게</b><span>톡잇으로 정한 모임 · 6명</span></div></div>
  <div class="card">
   <span class="tag"><span class="brand">톡잇</span> 출시 이벤트 쿠폰</span>
-  <div class="amt"><em>4,000</em>원 할인</div>
-  <div class="sub">금액은 2 · 4 · 6천 원 중 뽑기</div>
+  <div class="amt"><em>?</em>원 할인</div>
+  <div class="sub">PIN을 누르면 2 · 4 · 6천 원 중 하나를 뽑아요</div>
  </div>
- <div class="note">사장님이 이 화면에 가게 PIN을 누르면 사용 완료돼요.<br>할인 금액은 톡잇이 미리 결제한 돈에서 빠져요.</div>
+ <div class="note">사장님이 이 화면에 가게 PIN을 누르면 학생이 금액을 뽑아요.<br>할인 금액은 톡잇이 미리 결제한 돈에서 빠져요.</div>
  <div class="rows"><h3>이용 조건</h3>
   <div><span>쿠폰 수</span>한 팀에 1장</div>
   <div><span>사용 안 됨</span>술만 따로 계산할 때</div>
@@ -80,7 +87,7 @@ h1{font-size:25px;font-weight:800;line-height:1.3}
 <section class="scr" id="s2">
  <div class="who owner"><i>사장님 · 직원</i>손님 폰에 직접 눌러요</div>
  <h1>가게 PIN 4자리를<br>눌러 주세요</h1>
- <p class="sub" style="margin-top:6px">사장님 가게 · 4,000원 할인 쿠폰</p>
+ <p class="sub" style="margin-top:6px">사장님 가게 · 톡잇 출시 이벤트 쿠폰</p>
  <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
  <div class="err" id="err"></div>
  <div class="sp"></div>
@@ -88,26 +95,66 @@ h1{font-size:25px;font-weight:800;line-height:1.3}
  <button class="btn lite" onclick="go(1)">취소</button>
 </section>
 
-<!-- 3. 완료 -->
+<!-- 3. 학생이 긁기 -->
 <section class="scr" id="s3">
+ <div class="who"><i>학생 폰</i>손가락으로 문질러 긁어요</div>
+ <h1>오늘의 할인,<br>긁어서 확인하세요</h1>
+ <p class="sub" style="margin-top:6px">2,000원 · 4,000원 · 6,000원 중 하나</p>
+ <div class="scratch" id="scratch">
+  <div class="prize"><small>당첨</small><b><em id="pz">4,000</em>원</b><span>할인</span></div>
+  <canvas id="cv"></canvas>
+ </div>
+ <div class="sp"></div>
+ <button class="btn lite" id="all" onclick="revealAll()">한 번에 열기</button>
+</section>
+
+<!-- 4. 완료 -->
+<section class="scr" id="s4">
  <div class="who owner"><i>사장님 · 직원</i>이 금액만큼 깎아 주세요</div>
  <div class="done">
   <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
   <h1>쿠폰 사용 완료</h1>
-  <div class="amt"><em>4,000</em>원<br>할인해 주세요</div>
+  <div class="amt"><em id="am">4,000</em>원<br>할인해 주세요</div>
  </div>
  <div class="note">할인 금액은 톡잇이 미리 결제한 10만 원에서 빠져요.<br>사장님이 따로 내시는 돈은 없어요.</div>
  <div class="sp"></div>
- <button class="btn" onclick="reset()">처음으로</button>
+ <button class="btn" onclick="go(1)">처음으로</button>
 </section>
 </div>
 <script>
-let pin='';
-function go(n){document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));document.getElementById('s'+n).classList.add('on');window.scrollTo(0,0);if(n===2){pin='';draw();}}
-function reset(){go(1)}
-function draw(){document.querySelectorAll('#dots i').forEach((d,i)=>d.classList.toggle('f',i<pin.length));document.getElementById('err').textContent='';}
+{
+let pin='',done=false,ctx,cv=document.getElementById('cv');
+const pool=[...Array(15).fill(2000),...Array(10).fill(4000),...Array(5).fill(6000)];
+const fmt=n=>n.toLocaleString('ko-KR');
+function go(n){document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));document.getElementById('s'+n).classList.add('on');window.scrollTo(0,0);if(n===2){pin='';draw()}if(n===3)setup()}
+window.go=go;
+function draw(){document.querySelectorAll('#dots i').forEach((d,i)=>d.classList.toggle('f',i<pin.length));document.getElementById('err').textContent=''}
 function key(k){if(k==='del'){pin=pin.slice(0,-1);draw();return}if(pin.length>=4)return;pin+=k;draw();if(pin.length===4)setTimeout(()=>go(3),250)}
 const pad=document.getElementById('pad');
 ['1','2','3','4','5','6','7','8','9','','0','del'].forEach(k=>{const b=document.createElement('button');if(k===''){b.className='x';b.disabled=true}else if(k==='del'){b.className='x';b.textContent='지우기'}else b.textContent=k;b.onclick=()=>k&&key(k);pad.appendChild(b)});
+function setup(){
+ done=false;const v=pool[Math.floor(Math.random()*pool.length)];
+ document.getElementById('pz').textContent=fmt(v);document.getElementById('am').textContent=fmt(v);
+ const box=document.getElementById('scratch');box.classList.remove('open');
+ const r=box.getBoundingClientRect(),d=window.devicePixelRatio||1;
+ cv.width=r.width*d;cv.height=r.height*d;cv.style.opacity=1;ctx=cv.getContext('2d');ctx.setTransform(d,0,0,d,0,0);
+ const g=ctx.createLinearGradient(0,0,r.width,r.height);g.addColorStop(0,'#c7c7cc');g.addColorStop(.5,'#e5e5ea');g.addColorStop(1,'#aeaeb2');
+ ctx.globalCompositeOperation='source-over';ctx.fillStyle=g;ctx.fillRect(0,0,r.width,r.height);
+ ctx.fillStyle='#636366';ctx.font='700 20px Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+ ctx.fillText('여기를 긁어 주세요',r.width/2,r.height/2);
+ ctx.globalCompositeOperation='destination-out';ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=44;
+}
+let last=null;
+function pt(e){const r=cv.getBoundingClientRect();const t=e.touches?e.touches[0]:e;return[t.clientX-r.left,t.clientY-r.top]}
+function scratchAt(e){if(done||!last)return;e.preventDefault();const p=pt(e);ctx.beginPath();ctx.moveTo(last[0],last[1]);ctx.lineTo(p[0],p[1]);ctx.stroke();last=p}
+function start(e){if(done)return;e.preventDefault();last=pt(e);ctx.beginPath();ctx.arc(last[0],last[1],22,0,7);ctx.fill()}
+function end(){if(!last)return;last=null;check()}
+function check(){const d=ctx.getImageData(0,0,cv.width,cv.height).data;let c=0,n=0;for(let i=3;i<d.length;i+=64){n++;if(d[i]===0)c++}if(c/n>.45)revealAll()}
+function revealAll(){if(done)return;done=true;cv.style.opacity=0;document.getElementById('scratch').classList.add('open');setTimeout(()=>go(4),1300)}
+window.revealAll=revealAll;
+cv.addEventListener('mousedown',start);cv.addEventListener('mousemove',scratchAt);window.addEventListener('mouseup',end);
+cv.addEventListener('touchstart',start,{passive:false});cv.addEventListener('touchmove',scratchAt,{passive:false});cv.addEventListener('touchend',end);
+}
 </script>
+
 </body></html>
